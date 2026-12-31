@@ -1,10 +1,61 @@
 # Shared Workflows — Mission Reassessment
 
-December 31, 2026
+## Discovery — December 31, 2026
 
-Establish a persistent, inspectable, resumable workspace for proven environment-specific configurations and useful compositions of existing capabilities. Use disposable execution environments to discover, diagnose, refine and verify methods. Preserve executable operational knowledge, failure boundaries, interventions and evidence; reduce repeated reasoning and token costs across agents and chats. Transfer verified methods faithfully to local environments, adapting only demonstrated environment differences. The owner's experiential estimate of local success is approximately 95%, not a formal measurement.
+The current repository largely reproduces configurations and workflows that already exist elsewhere. It lists individual workflows without sufficiently expressing the accumulated operational knowledge of our environment.
 
-The existing collection largely duplicates generic workflows. Reassess it: retain meaningful compositions, environment-specific configurations and executable experiments; reference maintained external capabilities rather than recreate them. This is a workspace, not a skill or a generic action library. Discover before creating; consume before recreating; compose before inventing; execute to discover; preserve what works. Do not restructure or remove existing workflows merely on the basis of this reassessment.
+This is not the intended value of the repository.
+
+## Mission
+
+Establish a persistent, inspectable and executable workspace that preserves proven configurations and useful compositions of existing capabilities for our engineering environment.
+
+Use disposable execution environments to discover, experiment, diagnose, refine and verify methods before applying them elsewhere.
+
+## What is worth preserving
+
+- Proven environment-specific configurations.
+- Interesting compositions of existing GitHub Actions, libraries and tools.
+- Experimental methods and their executable sequences.
+- Solutions to integration and configuration problems.
+- Observable execution boundaries and verification methods.
+- Successful methods that can be transferred across agents, conversations and environments.
+
+## What is not worth recreating
+
+- Generic GitHub Actions.
+- Standard workflows already maintained elsewhere.
+- Existing capabilities that can be consumed directly.
+- Generic configurations without a meaningful environment-specific contribution.
+- Custom implementations of already available functionality.
+
+## Economic value
+
+Preserve the intelligence invested in solving a problem so subsequent agents do not repeatedly incur the same reasoning and token costs.
+
+A proven workflow allows less expensive models to perform sophisticated engineering work by consuming established operational knowledge rather than rediscovering it.
+
+Experience suggests approximately 95% success when transferring workflow-proven methods to the local environment. This is an experiential estimate, not a formally measured statistic.
+
+## Governing principles
+
+- Discover before creating.
+- Consume before recreating.
+- Compose before inventing.
+- Execute to discover.
+- Preserve what works.
+- Make failures and interventions observable.
+- Transfer verified methods without unnecessary reinvention.
+
+## Disposition
+
+Reassess the existing repository against this mission.
+
+Retain useful environment-specific configurations and meaningful compositions. Reference externally maintained capabilities rather than duplicating them. Preserve executable experiments and their associated evidence where useful.
+
+Do not measure the repository's value by the number of workflows it contains.
+
+Measure its value by the engineering knowledge that does not need to be rediscovered.
 
 ## GitHub Actions discovery references
 
