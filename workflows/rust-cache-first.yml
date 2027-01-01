@@ -1,0 +1,24 @@
+name: Rust cache-first build template
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      RUSTC_WRAPPER: sccache
+      SCCACHE_GHA_ENABLED: 'true'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: mozilla-actions/sccache-action@v0.0.9
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --locked
+      - if: always()
+        run: sccache --show-stats
+# Template only. Configure workspace paths, pinned toolchain and artifact
+# identity for the consumer. For input-only tests download a verified binary
+# artifact instead of invoking this build. GitHub cache is not global.
+# sccache requires incremental compilation disabled; Cargo still skips fresh units.
