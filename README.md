@@ -8,6 +8,10 @@
 
 [Getting started](#getting-started) · [Workflow catalog](#workflow-catalog) · [README template](README.template.md) · [Contributing](CONTRIBUTING.md)
 
+## Shared workflow operating plan
+
+Start with the [Shared Workflow Plan](WORKFLOW-PLAN.md). It defines discovery, selection, configuration, checklist review, execution and preservation for every contributor, human or agent. The [build reuse checklist](BUILD-REUSE-CHECKLIST.md) and [Rust branch promotion standard](RUST-BRANCH-PROMOTION.md) govern applicable configurations across execution environments.
+
 ## What this repository provides
 
 Two ways to share checks:
