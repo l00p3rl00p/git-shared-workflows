@@ -1,0 +1,50 @@
+name: Rust build artifact promotion
+on:
+  workflow_call:
+    inputs:
+      build_run_id:
+        type: string
+        required: true
+      artifact_name:
+        type: string
+        required: true
+      source_tree:
+        type: string
+        required: true
+      source_path:
+        type: string
+        required: true
+      runner:
+        type: string
+        default: ubuntu-latest
+permissions:
+  contents: read
+  actions: read
+jobs:
+  promote:
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source identity
+        env:
+          SOURCE_PATH: ${{ inputs.source_path }}
+          SOURCE_TREE: ${{ inputs.source_tree }}
+        run: test "$(git rev-parse "HEAD:$SOURCE_PATH")" = "$SOURCE_TREE"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run_id }}
+          name: ${{ inputs.artifact_name }}
+          path: promoted
+      - name: Verify manifest and executable checksums
+        env:
+          SOURCE_TREE: ${{ inputs.source_tree }}
+        run: |
+          cd promoted
+          test "$(cat source-tree.txt)" = "$SOURCE_TREE"
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promoted-rust-build
+          path: promoted/
+          if-no-files-found: error
