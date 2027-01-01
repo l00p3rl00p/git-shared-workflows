@@ -8,17 +8,37 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUSTC_WRAPPER: sccache
-      SCCACHE_GHA_ENABLED: 'true'
+      SCCACHE_GHA_ENABLED: ${{ vars.SCCACHE_BUCKET == '' && 'true' || 'false' }}
+      SCCACHE_BUCKET: ${{ vars.SCCACHE_BUCKET }}
+      SCCACHE_REGION: ${{ vars.SCCACHE_REGION }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.CACHE_AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.CACHE_AWS_SECRET_ACCESS_KEY }}
       CARGO_INCREMENTAL: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: mozilla-actions/sccache-action@v0.0.9
+      - id: identity
+        shell: bash
+        run: |
+          echo "key=$( { git rev-parse HEAD; rustc -vV; cargo -V; uname -sm; env | grep -E '^(RUSTFLAGS|CARGO_BUILD_TARGET|CARGO_PROFILE_)' | sort || true; } | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: executable
+        with:
+          path: target/debug
+          key: rust-executable-${{ steps.identity.outputs.key }}
       - uses: Swatinem/rust-cache@v2
-      - run: cargo build --locked
+        if: steps.executable.outputs.cache-hit != 'true'
+      - if: steps.executable.outputs.cache-hit != 'true'
+        run: cargo build --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rust-build-${{ steps.identity.outputs.key }}
+          path: target/debug/
+          if-no-files-found: error
       - if: always()
         run: sccache --show-stats
-# Template only. Configure workspace paths, pinned toolchain and artifact
-# identity for the consumer. For input-only tests download a verified binary
-# artifact instead of invoking this build. GitHub cache is not global.
-# sccache requires incremental compilation disabled; Cargo still skips fresh units.
+# Consumer must narrow artifact paths to actual binaries and include all
+# native dependencies, features, profiles and build inputs in identity.
+# For cross-machine reuse configure the same approved S3 backend in sccache.
+# GitHub cache remains repository/ref scoped. Do not assume a remote hit.
