@@ -1,6 +1,6 @@
 # Mandatory build reuse architecture
 
-Apply before approving every new or adopted workflow, regardless of origin, language, runner or cloud. A failed item blocks submission until corrected or explicitly justified by the owner.
+Permanent configuration guideline: apply to every build and experiment, whether executed on a desktop, local container, remote host, cloud runner, IDE, GitHub Actions or another CI system. Apply before approving every new or adopted workflow, regardless of origin, language, runner or cloud. A failed item blocks submission until corrected or explicitly justified by the owner.
 
 - Discover existing verified executable/package artifacts before invoking any compiler. Reuse compatible artifacts for input-only experiments; never rebuild merely because a runner or workflow changed.
 - Identify builds by source/build-input digest, lockfiles, toolchain version, target OS/architecture, profile, features, flags and native dependencies. Verify artifact provenance and checksum. Never substitute a mismatched artifact.
@@ -11,3 +11,7 @@ Apply before approving every new or adopted workflow, regardless of origin, lang
 - Review cache scope, retention, trust and compatibility; never expose secrets or accept untrusted executable artifacts. A cache miss is observable, not a silent excuse to rebuild a known compatible artifact.
 
 References: https://doc.rust-lang.org/cargo/reference/build-cache.html ; https://github.com/Swatinem/rust-cache ; https://github.com/mozilla/sccache ; https://github.com/marketplace/actions/sccache-action ; https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts ; https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows
+
+## Required review evidence
+
+Before execution, record the existing artifact lookup, compatibility identity, cache backend and scope, restore/save configuration, and reason for any compilation. Check the actual workflow or environment configuration against every item above. Record PASS, FAIL or NOT APPLICABLE with evidence and rationale; unknown is not PASS. After execution, inspect actual cache statistics, artifact publication and build timing. Reuse the review for unchanged configuration. Do not submit a costly build merely to check configuration. GitHub Actions is one implementation of this standard, not its scope.
