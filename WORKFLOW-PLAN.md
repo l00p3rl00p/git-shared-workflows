@@ -21,3 +21,8 @@ The checklist is the owner's contract. Discovery, selection and reuse are the im
 
 ## Admission rule
 Distinguish candidate configurations from proven configurations. Do not label a candidate proven until execution evidence supports it. Preserve only useful configurations and evidence; link upstream generic workflows rather than copying them without purpose.
+
+
+## Universal execution boundary verification
+
+Make every execution stage, transformation and output branch independently observable, trackable and verifiable. Capture actual boundary inputs and outputs; compare against expected results using existing hash, byte comparison, diff, schema validation or other appropriate verification capabilities. Verify unchanged information remains unchanged and transformed information matches its expected transformation. On failure, move backward boundary by boundary until the last passing boundary is identified; isolate the defect between that boundary and the first failing boundary. Preserve evidence for each boundary and each parallel branch. Do not equate end-to-end success with transformation correctness. This is architecture- and domain-independent; tracing means observable evidence, not mandatory new instrumentation. Compose existing tools and Actions rather than inventing verification machinery.
