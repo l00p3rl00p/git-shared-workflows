@@ -8,6 +8,10 @@
 
 [Getting started](#getting-started) · [Workflow catalog](#workflow-catalog) · [README template](README.template.md) · [Contributing](CONTRIBUTING.md)
 
+## Start here — new human or agent
+
+Read the [Cold-start adoption guide](COLD-START.md) to configure, validate, execute and preserve a working workflow without prior conversation context.
+
 ## Shared workflow operating plan
 
 Start with the [Shared Workflow Plan](WORKFLOW-PLAN.md). It defines discovery, selection, configuration, checklist review, execution and preservation for every contributor, human or agent. The [build reuse checklist](BUILD-REUSE-CHECKLIST.md) and [Rust branch promotion standard](RUST-BRANCH-PROMOTION.md) govern applicable configurations across execution environments.
